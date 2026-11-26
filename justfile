@@ -27,7 +27,7 @@ setup:
     Invoke-WebRequest -Uri https://raw.githubusercontent.com/LibreOffice/dictionaries/master/pt_BR/pt_BR.dic -OutFile '{{dictionary_dir}}/pt_BR.dic'
     Invoke-WebRequest -Uri https://raw.githubusercontent.com/LibreOffice/dictionaries/master/pt_BR/pt_BR.aff -OutFile '{{dictionary_dir}}/pt_BR.aff'
 
-[group('project/report')]
+[group('project')]
 [doc('List line counts')]
 cloc:
     cloc --exclude-dir=__pycache__ .
