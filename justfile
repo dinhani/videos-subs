@@ -60,6 +60,16 @@ identify-images *paths:
     uv run src/identify-images.py @args
     exit $LASTEXITCODE
 
+[group('run/identify')]
+[doc('Copy Brazilian Portuguese subtitles to movie folder')]
+[script]
+[extension('.ps1')]
+[positional-arguments]
+identify-copy-pob *paths:
+    uv run src/identify-copy-pob.py @args
+    exit $LASTEXITCODE
+alias pob := identify-copy-pob
+
 [group('run/ocr')]
 [doc('OCR image subtitles')]
 [script]

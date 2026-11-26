@@ -40,6 +40,10 @@ Detects the language and kind of each text subtitle and puts them in its name. A
 
 Reads the first entries of each image subtitle with Tesseract, detects the language and kind of that text, and renames the image subtitle, with its OCR output and OCR trace when they exist. The Tesseract text is only good enough for language detection and is not kept; non-Latin image subtitles get a wrong language code or `und`.
 
+### identify-copy-pob
+
+Copies every `.pob.srt` and `.pob.sup` from `_subs` to the movie folder, under the same name, so the media server lists the Brazilian Portuguese subtitles of a video even when their tracks are unlabeled. VobSub image subtitles, `.pob.mks`, are not copied: a media server does not read an external `.mks` as a subtitle.
+
 ## OCR
 
 ### ocr-transcribe

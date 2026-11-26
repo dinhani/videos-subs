@@ -39,6 +39,7 @@ The steps are in `src`, named `<stage>-<action>.py`, and each runs through the r
 - `extract-tracks.py`: extracts the tracks of each video into `_subs`, as text subtitles and image subtitles.
 - `identify-text.py`: puts the language code and kind in the name of each text subtitle.
 - `identify-images.py`: puts the language code and kind in the name of each image subtitle, from a Tesseract reading.
+- `identify-copy-pob.py`: copies each Brazilian Portuguese text subtitle and PGS image subtitle from `_subs` to the movie folder.
 - `ocr-transcribe.py`: transcribes the English and second-language image subtitles into text subtitles with Gemma vision.
 - `ocr-check.py`: checks each OCR output against its image subtitle and writes a report.
 - `translate-llama.py`: translates each `.eng.srt`, with a second language when the video has one, into `<name>.pob.translated.srt` in the movie folder.
@@ -55,6 +56,7 @@ Z:/midias/filmes/<movie>/                 (series use the same layout under Z:/m
   <video>.embed.2.pob.translated.srt      translation output
   <video>.embed.2.pob.translated.claude.srt   translation output of Claude
   <video>.embed.2.pob.nosdh.translated.srt    SDH translation without SDH, written by translate-remove-sdh
+  <video>.embed.4.pob.sup                 Brazilian Portuguese subtitle, copied from _subs by identify-copy-pob
   _subs/<video>.embed.2.eng.srt           text subtitle, extracted and identified
   _subs/<video>.embed.3.eng.sup           image subtitle, extracted and identified
   _subs/<video>.embed.3.eng.srt           text subtitle made from that image subtitle by ocr-transcribe
@@ -64,7 +66,7 @@ Z:/midias/filmes/<movie>/                 (series use the same layout under Z:/m
   _checks/<video>.embed.3.eng.ocr.txt           OCR report
 ```
 
-- `_subs` holds the extracted text subtitles and image subtitles, and the text subtitles made from image subtitles. They stay out of the movie folder because the media server already reads the tracks inside the video and would show them twice.
+- `_subs` holds the extracted text subtitles and image subtitles, and the text subtitles made from image subtitles. They stay out of the movie folder because the media server already reads the tracks inside the video and would show them twice. The Brazilian Portuguese ones are the exception: their tracks are often unlabeled and hard to find in the media server, so identify-copy-pob copies them to the movie folder with the `pob` code in the name.
 - `_traces` holds one trace per OCR and per translation: every request, reply, retry and accepted problem. It is valid and current during a run. Traces are never deleted.
 - `_checks` holds one report per checked OCR output and translation.
 - `Z:/midias/_backups/<run>/` holds a copy of every file that translate-fix, translate-warn and `just tools apply-fixes` overwrite, made before writing it, under its path from `Z:/midias`. The other steps write only new files. Each run has its own folder, named by its start time. Backups are never deleted.
