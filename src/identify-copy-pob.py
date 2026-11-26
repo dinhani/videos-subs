@@ -7,7 +7,7 @@ import argparse
 import shutil
 
 from shared.console import Action, Batch
-from shared.files import SubtitleFormat, find_subtitles, move_replacing
+from shared.files import SubtitleFormat, find_subtitles
 from shared.subtitles import LANGUAGE_TRANSLATION
 
 # ------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ if __name__ == "__main__":
                 output_part = output.with_name(f"{output.name}.part")
                 try:
                     shutil.copy2(subtitle.path, output_part)
-                    move_replacing(output_part, output)
+                    output_part.rename(output)
                 finally:
                     output_part.unlink(missing_ok=True)
                 Action.COPY.log(output.name)
