@@ -14,7 +14,7 @@ from shared.console import Action
 MODELS_DIR = Path("D:/ai")
 PYTORCH_ENV = {"HF_HUB_OFFLINE": "1"}
 
-LLAMA_SERVER = Path("C:/_scoop/apps/llama.cpp-cu133/current/llama-server.exe")
+LLAMA_SERVER = Path("C:/_scoop/apps/llama.cpp-cu13/current/llama-server.exe")
 LLAMA_ENV = {"GGML_CUDA_PDL": "1", "GGML_CUDA_GRAPH_OPT": "1"}
 LLAMA_PORT = 9931
 LLAMA_URL = f"http://127.0.0.1:{LLAMA_PORT}"
