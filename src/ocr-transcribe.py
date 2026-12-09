@@ -138,7 +138,7 @@ class SubtitleTranscription:
 if __name__ == "__main__":
     subs = find_subtitles(create_parser(), formats=(SubtitleFormat.PGS, SubtitleFormat.VOBSUB), languages=LANGUAGES_OCR)
     llama = connect_llama()
-    llama_slots = llama.props().total_slots
+    llama_slots = llama.props().slots
 
     with Batch() as batch:
         for sub in batch.walk(subs):
