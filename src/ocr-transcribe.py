@@ -10,14 +10,14 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import srt
-from openai import BaseModel, OpenAI
+from llm_client import LlmClient
 from openai.types.chat import ChatCompletionContentPartParam
 
 from shared.console import Action, Batch, track
 from shared.files import SubtitleFormat, find_subtitles, write_text_replacing
 from shared.image_subtitles import SubtitleEntry, parse_image_subtitle
 from shared.languages import LANGUAGES_OCR
-from shared.llm import LLM_PROPS_URL, JsonReply, Trace, connect_llama
+from shared.llm import JsonReply, Trace, connect_llama
 from shared.subtitles import OCR_FAILED_TEXT
 
 # ------------------------------------------------------------------------------
@@ -55,15 +55,11 @@ def create_parser() -> argparse.ArgumentParser:
 # ------------------------------------------------------------------------------
 # Types
 # ------------------------------------------------------------------------------
-class LlamaProps(BaseModel):
-    total_slots: int
-
-
 @dataclass
 class SubtitleTranscription:
     entries: list[SubtitleEntry]
     trace: Trace
-    llama: OpenAI
+    llama: LlmClient
     transcribed: dict[int, list[str]] = field(default_factory=dict)
 
     def transcribe(self, chunk: tuple[int, ...]) -> None:
@@ -142,7 +138,7 @@ class SubtitleTranscription:
 if __name__ == "__main__":
     subs = find_subtitles(create_parser(), formats=(SubtitleFormat.PGS, SubtitleFormat.VOBSUB), languages=LANGUAGES_OCR)
     llama = connect_llama()
-    llama_slots = llama.get(LLM_PROPS_URL, cast_to=LlamaProps).total_slots
+    llama_slots = llama.props().total_slots
 
     with Batch() as batch:
         for sub in batch.walk(subs):

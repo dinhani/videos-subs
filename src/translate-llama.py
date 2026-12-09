@@ -11,7 +11,7 @@ from datetime import timedelta
 from typing import Any
 
 import srt
-from openai import OpenAI
+from llm_client import LlmClient
 from rich.highlighter import JSONHighlighter
 
 from shared.alignment import AlignedSubtitle
@@ -185,7 +185,7 @@ class SubtitleTranslation:
             return {"en": self.lines[i]}
         return {"en": self.lines[i], self.second.language.tag: self.second.lines[i]}
 
-    def translate(self, llama: OpenAI, start: int, end: int, splits: int = 0) -> None:
+    def translate(self, llama: LlmClient, start: int, end: int, splits: int = 0) -> None:
         # build request
         chunk = self.pending[start:end]
         ids = [str(n) for n in range(1, len(chunk) + 1)]

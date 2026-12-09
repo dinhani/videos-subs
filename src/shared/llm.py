@@ -5,24 +5,23 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from openai import Omit, OpenAI, omit
+from llm_client import LlmClient, LlmError
 from openai.types.chat import ChatCompletionContentPartParam
 
 from shared.console import Action
 from shared.files import write_text_replacing
 
-LLM_URL = "http://127.0.0.1:9931/v1"
-LLM_PROPS_URL = "http://127.0.0.1:9931/props"
+LLM_URL = "http://127.0.0.1:9931"
 
 TRACE_ACCEPTED_WITH_PROBLEM = "accepted_with_problem"
 
 
-def connect_llama() -> OpenAI:
-    llama = OpenAI(base_url=LLM_URL, api_key="none")
+def connect_llama() -> LlmClient:
+    llama = LlmClient(LLM_URL, timeout=600, max_retries=2)
     try:
-        llama.models.list()
-    except Exception as error:
-        Action.FAILED.log(f"llama server unreachable at {LLM_URL}: {error}")
+        llama.props()
+    except LlmError as error:
+        Action.FAILED.log(f"llama server: {error}")
         sys.exit(1)
     return llama
 
@@ -30,28 +29,18 @@ def connect_llama() -> OpenAI:
 @dataclass(frozen=True)
 class JsonReply:
     data: Any
-    content: str | None
-    finish_reason: str
+    content: str
+    finish_reason: str | None
     reasoning: str | None
 
     @classmethod
-    def request(cls, llama: OpenAI, schema_name: str, schema: dict[str, Any], system: str, user: str | list[ChatCompletionContentPartParam], temperature: float, max_tokens: int | Omit = omit) -> "JsonReply":
-        resp = llama.chat.completions.create(
-            model="local",
-            temperature=temperature,
-            max_tokens=max_tokens,
-            response_format={"type": "json_schema", "json_schema": {"name": schema_name, "strict": True, "schema": schema}},
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-        )
-        choice = resp.choices[0]
+    def request(cls, llama: LlmClient, schema_name: str, schema: dict[str, Any], system: str, user: str | list[ChatCompletionContentPartParam], temperature: float, max_tokens: int | None = None) -> "JsonReply":
+        reply = llama.chat(system=system, user=user, temperature=temperature, max_tokens=max_tokens, json_schema=(schema_name, schema))
         try:
-            data = json.loads(choice.message.content or "")
+            data = json.loads(reply.content)
         except json.JSONDecodeError:
             data = None
-        return cls(data=data, content=choice.message.content, finish_reason=choice.finish_reason, reasoning=getattr(choice.message, "reasoning_content", None))
+        return cls(data=data, content=reply.content, finish_reason=reply.finish_reason, reasoning=reply.reasoning)
 
     def find_problem(self, ids: list[str]) -> str:
         if self.finish_reason == "length":
