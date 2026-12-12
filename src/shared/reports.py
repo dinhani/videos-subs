@@ -1,4 +1,5 @@
 import itertools
+import os
 import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
@@ -14,7 +15,7 @@ from shared.console import Action, Color, log_heading
 from shared.files import write_text_replacing
 from shared.subtitles import IgnoreMarker
 
-NAS_WORKERS = 8
+NAS_WORKERS = int(os.environ["NAS_WORKERS"])
 
 REPORT_HEADER = re.compile(r"^score ([\d.]+) .* · (\d+) issues$")
 REPORT_SUMMARY_START = 3

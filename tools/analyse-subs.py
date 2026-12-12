@@ -6,6 +6,7 @@
 import argparse
 import functools
 import itertools
+import os
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -32,7 +33,7 @@ SUMMARY_FILE = "summary.txt"
 TITLES_MIN_DEFAULT = 3
 ROWS_DEFAULT = 300
 
-NAS_WORKERS = 8
+NAS_WORKERS = int(os.environ["NAS_WORKERS"])
 
 NLP_BATCH_SIZE = 256
 NLP_VERB = "VERB"

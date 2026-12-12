@@ -22,7 +22,7 @@ from shared.subtitles import SubtitleKind
 # Constants
 # ------------------------------------------------------------------------------
 SAMPLE_ENTRIES = 200
-NAS_WORKERS = 8
+NAS_WORKERS = int(os.environ["NAS_WORKERS"])
 
 TESSERACT_MODEL = "script/Latin"
 CPU_WORKERS = 8

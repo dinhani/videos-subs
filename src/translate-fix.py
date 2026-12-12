@@ -6,6 +6,7 @@
 import argparse
 import functools
 import itertools
+import os
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +30,7 @@ from shared.subtitles import BRACKETS, FORMATTING_TAGS, LANGUAGE_TRANSLATION, QU
 LINE_WORDS = re.compile(r"[^\W\d_]|[♪♫]")
 NUMBER = re.compile(r"\d+")
 
-NAS_WORKERS = 8
+NAS_WORKERS = int(os.environ["NAS_WORKERS"])
 
 # ------------------------------------------------------------------------------
 # Args
